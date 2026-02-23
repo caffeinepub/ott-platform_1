@@ -1,0 +1,138 @@
+{
+  "kind": "build_request",
+  "title": "Create OTT streaming platform website",
+  "projectName": "StreamHub",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a video content catalog display with grid layout showing thumbnails, titles, and metadata for movies and TV shows",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Grid layout displays video content cards with thumbnails",
+        "Each card shows title and relevant metadata",
+        "Layout is responsive across desktop and mobile viewports"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend data model for storing video content including title, description, thumbnail URL, video URL, duration, genre, and release year",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Data model supports all required video metadata fields",
+        "CRUD operations available for managing video content",
+        "Data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build video player page with embedded player controls, video title, description, and related content recommendations",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Video player displays and plays selected content",
+        "Player includes standard controls (play, pause, seek, volume)",
+        "Video metadata is displayed alongside player",
+        "Related content suggestions are shown below player"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create category-based content browsing with sections for different genres and content types",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Content is organized by categories/genres",
+        "Users can filter or browse by category",
+        "Backend supports querying content by category"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement search functionality allowing users to find content by title or keywords",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search bar accepts text input",
+        "Search returns relevant content matches",
+        "Backend performs efficient content search"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build user watchlist feature allowing authenticated users to save and manage their favorite content",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add content to their watchlist",
+        "Users can view and remove items from watchlist",
+        "Watchlist data is stored per user identity",
+        "Watchlist persists across sessions"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a modern streaming platform visual theme with a dark, cinematic color scheme featuring deep grays and blacks with vibrant accent colors, clean typography optimized for readability, and a card-based layout with smooth hover effects and transitions that create an immersive viewing experience",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses dark backgrounds with purposeful accent colors",
+        "Typography is legible and appropriate for content discovery",
+        "UI elements include smooth transitions and hover states",
+        "Overall design creates a premium streaming platform aesthetic"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for user authentication",
+    "Video content must be served via URLs, not stored directly in canisters",
+    "All backend logic must remain in the single main actor"
+  ],
+  "nonGoals": [
+    "Video transcoding or processing",
+    "Payment processing or subscription management",
+    "Content recommendations using AI/ML algorithms",
+    "Live streaming functionality",
+    "Social features like comments or ratings",
+    "Content upload functionality for end users"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero banner image with cinematic streaming theme showing abstract gradient or entertainment motif (hero-banner.dim_1920x600.png)",
+      "Placeholder movie thumbnail with film reel or play button icon on dark background (movie-placeholder.dim_400x600.png)",
+      "Placeholder TV show thumbnail with television screen icon on dark background (tv-placeholder.dim_400x600.png)",
+      "Platform logo with modern streaming service aesthetic (logo.dim_200x60.png)"
+    ],
+    "edits": []
+  }
+}

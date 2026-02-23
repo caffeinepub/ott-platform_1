@@ -1,0 +1,221 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "StreamHub OTT Streaming Platform Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create video content catalog display with grid layout",
+      "acceptanceCriteria": [
+        "Grid layout displays video content cards with thumbnails",
+        "Each card shows title and relevant metadata",
+        "Layout is responsive across desktop and mobile viewports"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VideoCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable VideoCard component that displays video thumbnail, title, genre, year, and duration. The component accepts VideoContent as props and uses the thumbnailUrl for the image. Apply card-based styling with hover effects per the design requirements. The card should be clickable and navigate to the video player page."
+        },
+        {
+          "path": "frontend/src/components/VideoGrid.tsx",
+          "operation": "create",
+          "description": "Create a VideoGrid component that renders a responsive grid layout of VideoCard components. Use CSS Grid or Tailwind grid classes to ensure responsiveness across desktop, tablet, and mobile viewports. Accept an array of VideoContent objects as props."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the main HomePage component that fetches all videos using getAllVideos() backend capability and displays them in the VideoGrid component. Include the hero banner image at frontend/public/assets/generated/hero-banner.dim_1920x600.png at the top of the page. Handle loading and error states appropriately."
+        },
+        {
+          "path": "frontend/src/hooks/useVideos.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches all videos from the backend using the getAllVideos() method. Handle caching, loading states, and error handling following React Query patterns."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Configure React Router with routes for HomePage (/), VideoPlayerPage (/video/:id), CategoryPage (/category/:genre), SearchResultsPage (/search), and WatchlistPage (/watchlist). Wrap all routes with the Layout component to ensure consistent theming and header presence. Set up route guards for WatchlistPage to require authentication."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component that wraps all pages with the Header component and consistent dark background styling. Apply the cinematic theme colors and ensure proper spacing and container widths. This component serves as the primary application wrapper for consistent theming."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a Header component that includes the platform logo (frontend/public/assets/generated/logo.dim_200x60.png), navigation links to HomePage and WatchlistPage, SearchBar component, and LoginButton. Make the header sticky at the top of the viewport. Apply dark theme styling with appropriate spacing and layout. Ensure the logo links back to HomePage and WatchlistPage link is only visible when authenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build video player page with embedded player and metadata",
+      "acceptanceCriteria": [
+        "Video player displays and plays selected content",
+        "Player includes standard controls (play, pause, seek, volume)",
+        "Video metadata is displayed alongside player",
+        "Related content suggestions are shown below player"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/VideoPlayerPage.tsx",
+          "operation": "create",
+          "description": "Create the VideoPlayerPage component that displays a video player using the HTML5 video element with the videoUrl from VideoContent (accessed via getDirectURL()). Display video title, description, genre, year, and duration alongside the player. Below the player, show a related content section using VideoGrid filtered by matching genre. Use URL parameters to identify which video to play. Verify the blob-storage component's usage instructions before implementing video URL handling."
+        },
+        {
+          "path": "frontend/src/hooks/useVideoById.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches a specific video by ID. Since the backend only provides getAllVideos(), this hook will fetch all videos and filter by the provided ID on the client side. Cache the result appropriately."
+        },
+        {
+          "path": "frontend/src/hooks/useRelatedVideos.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches related videos based on genre using the getVideosByGenre() backend capability. Accept genre as a parameter and handle caching and error states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create category-based content browsing",
+      "acceptanceCriteria": [
+        "Content is organized by categories/genres",
+        "Users can filter or browse by category",
+        "Backend supports querying content by category"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GenreFilter.tsx",
+          "operation": "create",
+          "description": "Create a GenreFilter component that displays available genres as clickable filter buttons or tabs. Derive available genres from the fetched video catalog. Apply active state styling to the selected genre. Trigger filtering when a genre is selected."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "create",
+          "description": "Create a CategoryPage component that displays videos filtered by a specific genre. Use the getVideosByGenre() backend capability to fetch genre-specific content. Display the filtered videos in a VideoGrid. Show the genre name as a page heading."
+        },
+        {
+          "path": "frontend/src/hooks/useVideosByGenre.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches videos by genre using the getVideosByGenre() backend capability. Accept genre as a parameter and handle caching, loading states, and errors."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add the GenreFilter component to the HomePage above the VideoGrid. Wire up genre selection to filter the displayed videos. When a genre is selected, navigate to the CategoryPage with the selected genre."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement search functionality for finding content",
+      "acceptanceCriteria": [
+        "Search bar accepts text input",
+        "Search returns relevant content matches",
+        "Backend performs efficient content search"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SearchBar.tsx",
+          "operation": "create",
+          "description": "Create a SearchBar component with a text input field that accepts search queries. Implement debounced search to avoid excessive backend calls. Display a search icon and clear button. Apply styling consistent with the dark cinematic theme. Wire the SearchBar to navigate to SearchResultsPage with the search query when the user submits a search or when the debounced input changes. Use URL search parameters to pass the search term."
+        },
+        {
+          "path": "frontend/src/hooks/useSearchVideos.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that performs video search using the searchVideos() backend capability. Accept search term as a parameter. Implement proper debouncing and handle empty search states. Cache results appropriately."
+        },
+        {
+          "path": "frontend/src/pages/SearchResultsPage.tsx",
+          "operation": "create",
+          "description": "Create a SearchResultsPage component that displays search results in a VideoGrid. Show the search term as a heading and the number of results found. Handle empty results with an appropriate message. Accept the search term from URL parameters."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build user watchlist feature for authenticated users",
+      "acceptanceCriteria": [
+        "Users can add content to their watchlist",
+        "Users can view and remove items from watchlist",
+        "Watchlist data is stored per user identity",
+        "Watchlist persists across sessions"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/WatchlistPage.tsx",
+          "operation": "create",
+          "description": "Create a WatchlistPage component that displays the user's saved videos in a VideoGrid layout. Fetch watchlist data using the getWatchlist() backend capability. Require user authentication to access this page. Show an empty state message when the watchlist is empty. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/hooks/useWatchlist.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for watchlist operations: useGetWatchlist (fetches using getWatchlist()), useAddToWatchlist (adds using addToWatchlist()), and useRemoveFromWatchlist (removes using removeFromWatchlist()). Ensure proper cache invalidation after add/remove operations. All hooks require authentication via the authorization component."
+        },
+        {
+          "path": "frontend/src/components/WatchlistButton.tsx",
+          "operation": "create",
+          "description": "Create a WatchlistButton component that allows users to add or remove videos from their watchlist. Display different states (add/remove/loading). Show the button only for authenticated users. Use the useAddToWatchlist and useRemoveFromWatchlist hooks. Verify the authorization component's usage instructions before implementing authentication checks."
+        },
+        {
+          "path": "frontend/src/components/VideoCard.tsx",
+          "operation": "modify",
+          "description": "Add the WatchlistButton component to each VideoCard. Position it as an overlay on the thumbnail or as an action button on the card. Ensure the button is only visible to authenticated users."
+        },
+        {
+          "path": "frontend/src/pages/VideoPlayerPage.tsx",
+          "operation": "modify",
+          "description": "Add the WatchlistButton component to the video player page near the video metadata. Allow users to add or remove the currently playing video from their watchlist."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a LoginButton component following the authorization component's usage instructions. Handle login/logout actions using useInternetIdentity hook. Clear cached queries on logout. Display appropriate button states (Login, Logging in, Logout). Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/UserProfileSetup.tsx",
+          "operation": "create",
+          "description": "Create a UserProfileSetup modal component that prompts new users to enter their name on first login. Use the getCallerUserProfile() and saveCallerUserProfile() backend capabilities via custom hooks. Follow the authorization component's pattern for preventing profile setup modal flash. Display the modal only when the user is authenticated but has no profile. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for user profile operations: useGetCallerUserProfile (fetches current user profile using getCallerUserProfile()) and useSaveCallerUserProfile (saves profile using saveCallerUserProfile()). Follow the authorization component's pattern to prevent profile setup modal flash by properly handling actor dependency. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add the UserProfileSetup modal component to the App root level so it appears globally when needed for new authenticated users. Ensure it displays after authentication is confirmed but before showing main application content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design modern streaming platform visual theme with dark cinematic aesthetic",
+      "acceptanceCriteria": [
+        "Color scheme uses dark backgrounds with purposeful accent colors",
+        "Typography is legible and appropriate for content discovery",
+        "UI elements include smooth transitions and hover states",
+        "Overall design creates a premium streaming platform aesthetic"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update the global styles to implement a dark cinematic color scheme using deep grays and blacks (#0a0a0a, #141414, #1a1a1a) as backgrounds. Define CSS custom properties for accent colors (vibrant blues, purples, or reds for CTAs and highlights). Set up base typography rules optimized for readability on dark backgrounds using the existing font stack. Add global transition rules for smooth hover effects."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme to include custom colors matching the dark cinematic palette (background variations, accent colors, text colors). Configure custom spacing, border radius values for cards, and animation utilities for smooth transitions. Define custom shadow values for depth and elevation effects typical of premium streaming platforms."
+        },
+        {
+          "path": "frontend/src/components/VideoCard.tsx",
+          "operation": "modify",
+          "description": "Apply card-based styling with the dark cinematic theme. Add smooth hover effects including scale transformation, shadow elevation, and accent color highlights. Ensure thumbnail images have proper aspect ratios and loading states. Use placeholder images (frontend/public/assets/generated/movie-placeholder.dim_400x600.png or frontend/public/assets/generated/tv-placeholder.dim_400x600.png) when thumbnailUrl is unavailable."
+        }
+      ]
+    }
+  ]
+}

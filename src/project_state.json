@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "OTT (Over-The-Top) platform website",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Hero banner image with cinematic streaming theme showing abstract gradient or entertainment motif (hero-banner.dim_1920x600.png)\n- Placeholder movie thumbnail with film reel or play button icon on dark background (movie-placeholder.dim_400x600.png)\n- Placeholder TV show thumbnail with television screen icon on dark background (tv-placeholder.dim_400x600.png)\n- Platform logo with modern streaming service aesthetic (logo.dim_200x60.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-video-content-catalog-display-with-grid-layout-showing-thumbnails-titles-and-metadata-for-movies-and-tv-shows",
+      "title": "Create a video content catalog display with grid layout showing thumbnails, titles, and metadata for movies and TV shows",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-video-player-page-with-embedded-player-controls-video-title-description-and-related-content-recommendations",
+      "title": "Build video player page with embedded player controls, video title, description, and related content recommendations",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-category-based-content-browsing-with-sections-for-different-genres-and-content-types",
+      "title": "Create category-based content browsing with sections for different genres and content types",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-search-functionality-allowing-users-to-find-content-by-title-or-keywords",
+      "title": "Implement search functionality allowing users to find content by title or keywords",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-user-watchlist-feature-allowing-authenticated-users-to-save-and-manage-their-favorite-content",
+      "title": "Build user watchlist feature allowing authenticated users to save and manage their favorite content",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-modern-streaming-platform-visual-theme-with-a-dark-cinematic-color-scheme-featuring-deep-grays-and-blacks-with-vibrant-accent-colors-clean-typography-optimized-for-readability-and-a-card-based-layout-with-smooth-hover-effects-and-transitions-that-create-an-immersive-viewing-experience",
+      "title": "Design a modern streaming platform visual theme with a dark, cinematic color scheme featuring deep grays and blacks with vibrant accent colors, clean typography optimized for readability, and a card-based layout with smooth hover effects and transitions that create an immersive viewing experience",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-2",
+      "summary": "Implement backend data model for storing video content including title, description, thumbnail URL, video URL, duration, genre, and release year",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "OTT Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
